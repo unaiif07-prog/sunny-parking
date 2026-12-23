@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Te reto en Sunny Parking!</title>
+  <meta name="description" content="Entra en mi grupo y a ver quién llega más lejos.">
+  <meta name="robots" content="noindex">
+  <!-- Lo que enseña WhatsApp con el enlace. Las direcciones tienen que ser completas. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sunny Parking">
+  <meta property="og:title" content="¡Te reto en Sunny Parking!">
+  <meta property="og:description" content="Entra en mi grupo y a ver quién llega más lejos.">
+  <meta property="og:url" content="https://sunnyparking.naienza.com/j/">
+  <meta property="og:image" content="https://sunnyparking.naienza.com/j/invitacion.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="../icon.png">
+  <style>
+    @font-face { font-family: "Baloo 2"; src: url(../fonts/Baloo2.ttf) format("truetype"); font-weight: 400 800; font-display: swap; }
+    * { box-sizing: border-box; margin: 0; }
+    [hidden] { display: none !important; }
+    body {
+      font: 500 18px/1.35 "Baloo 2", ui-rounded, system-ui, sans-serif; color: #1f3870; min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 18px 16px;
+      background: linear-gradient(#2664e8, #54a0ff) fixed;
+    }
+    main { width: 100%; max-width: 430px; background: #fff; border-radius: 32px; overflow: hidden; text-align: center;
+      box-shadow: 0 9px 0 #ced9f0, 0 24px 40px rgba(5, 15, 51, .3); }
+    .foto { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+    .texto { padding: 18px 24px 26px; }
+    h1 { font-size: 32px; font-weight: 800; line-height: 1.1; }
+    p { color: #5b6f98; }
+    .boton { display: block; margin-top: 18px; padding: 13px 16px 11px; border-radius: 26px; font-weight: 800; font-size: 24px;
+      line-height: 1.2; color: #fff; text-decoration: none; }
+    .verde { background: #2f9e2a; box-shadow: 0 6px 0 #1f7420; }
+    .azul { background: #2f6fe0; box-shadow: 0 6px 0 #2255b4; }
+    .boton:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(10, 25, 70, .55); }
+    .aviso { margin-top: 18px; padding: 12px 16px; border-radius: 18px; background: #fff3d1; color: #6b5012; font-size: 16px; }
+    .aviso b { display: block; font-weight: 700; color: #4e390a; }
+    .codigo { margin-top: 20px; font-size: 16px; }
+    .codigo strong { display: table; margin: 6px auto 0; padding: 4px 14px 2px 20px; border-radius: 16px; background: #ecf1fb;
+      font-size: 30px; font-weight: 800; letter-spacing: 6px; color: #1f3870; }
+    .enlace { display: inline-block; margin-top: 14px; padding: 6px; color: #2255b4; font-size: 16px; }
+    footer { color: #fff; font-size: 15px; }
+    footer a { color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="foto" src="invitacion.jpg" alt="Sunny Parking" width="1200" height="630">
+    <div class="texto">
+      <h1 data-t="title">¡Te han retado!</h1>
+      <p data-t="sub">Entra en el grupo y a ver quién llega más lejos.</p>
+      <!-- Mientras la versión con ranking no esté en la App Store (ver EN_TIENDA, más abajo). -->
+      <p class="aviso" id="pronto" hidden><b data-t="soon"></b><span data-t="soontext"></span></p>
+      <a class="boton verde" id="abrir" href="#" hidden data-t="open">Abrir el juego</a>
+      <!-- Sale al volver de un intento fallido: no tiene el juego, o tiene una versión sin ranking. -->
+      <p class="aviso" id="ayuda" role="status" hidden><b data-t="fail"></b><span data-t="failtext"></span></p>
+      <a class="boton azul" id="descargar" href="https://apps.apple.com/app/id6836462391" data-t="get">Descargar gratis</a>
+      <p class="codigo" id="codigo" hidden><span data-t="code"></span><strong></strong></p>
+      <p class="codigo" id="nota" hidden data-t="note"></p>
+      <a class="enlace" id="yatengo" href="#" hidden data-t="already"></a>
+    </div>
+  </main>
+  <footer>© 2026 NAIENZA · <a href="../privacy.html" data-t="privacy">Política de privacidad</a></footer>
+  <script>
+    // El grupo y quien invita van detrás de «#» en la dirección: esa parte no sale del navegador, así que esta página no la
+    // recibe ni la guarda. Sin cookies ni estadísticas. El enlace lo hace el juego (Invitation.cs).
+    (function () {
+      // false: la versión de la App Store aún no tiene ranking y no puede abrir invitaciones; la página lo explica.
+      // Ponerlo en true (y publicar la página) el mismo día que la 1.2 salga en la App Store, no antes.
+      var EN_TIENDA = false;
+      var texts = {
+        es: {
+          title: "¡Te han retado!", sub: "Entra en el grupo y a ver quién llega más lejos.",
+          open: "Abrir el juego", get: "Descargar gratis", privacy: "Política de privacidad",
+          code: "Si lo acabas de descargar, vuelve a tocar el enlace o escribe este código en el ranking:",
+          soon: "El ranking llega muy pronto",
+          soontext: "Vendrá en la próxima actualización de Sunny Parking. Guarda el mensaje y vuelve a tocar el enlace cuando la tengas.",
+          fail: "¿No se ha abierto?", failtext: "Descarga Sunny Parking, o actualízalo en la App Store, y vuelve a tocar «Abrir el juego».",
+          failsoon: "Tu Sunny Parking todavía no tiene ranking. Llegará muy pronto con la próxima actualización.",
+          already: "Ya tengo la versión con ranking",
+          android: "Sunny Parking todavía no está en Google Play.", desktop: "Abre este enlace en tu iPhone o iPad para entrar en el grupo.",
+          broken: "A este enlace le falta un trozo. Pide que te lo manden otra vez, o el código del grupo."
+        },
+        en: {
+          title: "You've been challenged!", sub: "Join the group and see who gets the furthest.",
+          open: "Open the game", get: "Download for free", privacy: "Privacy policy",
+          code: "If you've just downloaded it, tap the link again or type this code in the ranking:",
+          soon: "The ranking is coming very soon",
+          soontext: "It arrives with the next Sunny Parking update. Keep the message and tap the link again once you have it.",
+          fail: "Didn't open?", failtext: "Download Sunny Parking, or update it on the App Store, then tap “Open the game” again.",
+          failsoon: "Your Sunny Parking doesn't have the ranking yet. It's coming very soon with the next update.",
+          already: "I already have the version with the ranking",
+          android: "Sunny Parking isn't on Google Play yet.", desktop: "Open this link on your iPhone or iPad to join the group.",
+          broken: "Part of this link is missing. Ask for it again, or for the group code."
+        }
+      };
+      var lang = /^(es|ca|eu|gl)/i.test(navigator.language || "") ? "es" : "en", t = texts[lang];
+      var agent = navigator.userAgent, android = /Android/i.test(agent);
+      var ios = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+      var wants = false; // «Ya tengo la versión con ranking»: enseñar el botón aunque EN_TIENDA sea false.
+      document.documentElement.lang = lang;
+
+      function $(id) { return document.getElementById(id); }
+
+      function show() {
+        var link = /^#([A-Z0-9]{5})(?:\/([A-Za-z0-9]{1,40}))?$/i.exec(location.hash), soon = link && ios && !EN_TIENDA && !wants;
+        t.note = !link ? t.broken : android ? t.android : t.desktop;
+        if (!EN_TIENDA) t.failtext = t.failsoon;
+        document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
+        $("pronto").hidden = $("yatengo").hidden = !soon;
+        $("abrir").hidden = !link || !ios || soon;
+        $("codigo").hidden = !link || !ios || soon;
+        $("nota").hidden = link && ios;
+        $("descargar").hidden = android;
+        $("ayuda").hidden = true;
+        if (link) {
+          $("abrir").href = "sunnyparking://j/" + link[1].toUpperCase() + (link[2] ? "/" + link[2] : "");
+          $("codigo").querySelector("strong").textContent = link[1].toUpperCase();
+        }
+      }
+
+      // Una página no puede saber si el juego está instalado. Si se abre, el móvil la esconde; si al cabo de un momento sigue
+      // delante, es que no se ha abierto (o que el móvil está preguntando) y se explica qué hacer.
+      $("abrir").addEventListener("click", function () {
+        $("ayuda").hidden = true;
+        setTimeout(function () { if (!document.hidden) $("ayuda").hidden = false; }, 2500);
+      });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) $("ayuda").hidden = true; });
+      $("yatengo").addEventListener("click", function (event) { event.preventDefault(); wants = true; show(); });
+      window.addEventListener("hashchange", show);
+      show();
+    })();
+  </script>
+</body>
+</html>
