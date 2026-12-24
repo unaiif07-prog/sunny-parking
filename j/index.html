@@ -68,9 +68,9 @@
     // El grupo y quien invita van detrás de «#» en la dirección: esa parte no sale del navegador, así que esta página no la
     // recibe ni la guarda. Sin cookies ni estadísticas. El enlace lo hace el juego (Invitation.cs).
     (function () {
-      // false: la versión de la App Store aún no tiene ranking y no puede abrir invitaciones; la página lo explica.
-      // Ponerlo en true (y publicar la página) el mismo día que la 1.2 salga en la App Store, no antes.
-      var EN_TIENDA = false;
+      // true desde el 24/12/2026: la versión de la App Store (1.2.0) ya tiene ranking y puede abrir invitaciones.
+      // Con false, la página explica que el ranking llegará en la próxima actualización.
+      var EN_TIENDA = true;
       var texts = {
         es: {
           title: "¡Te han retado!", sub: "Entra en el grupo y a ver quién llega más lejos.",
